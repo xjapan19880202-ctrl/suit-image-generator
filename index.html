@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suit Image Generator - オーダースーツ着画イメージ生成</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a2744">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-inner">
+            <h1 class="logo">
+                <span class="logo-icon">✦</span>
+                SUIT IMAGE GENERATOR
+            </h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="generator">イメージ生成</button>
+                <button class="nav-btn" data-section="brand">ブランド設定</button>
+                <button class="nav-btn" data-section="history">生成履歴</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+        <!-- ===== 生成セクション ===== -->
+        <section class="section generator-section active" id="generator">
+            <div class="generator-layout">
+                <!-- 左パネル：設定 -->
+                <div class="config-panel">
+                    <h2 class="panel-title">スーツカスタマイズ</h2>
+
+                    <!-- ステップ1: 生地選択 -->
+                    <div class="config-step" id="step-fabric">
+                        <div class="step-header">
+                            <span class="step-number">1</span>
+                            <h3>生地を選択</h3>
+                        </div>
+
+                        <!-- 素材 -->
+                        <div class="config-group">
+                            <label class="config-label">素材</label>
+                            <div class="option-grid material-grid">
+                                <button class="option-btn selected" data-material="wool">
+                                    <span class="option-icon">🐑</span>
+                                    <span class="option-name">ウール</span>
+                                </button>
+                                <button class="option-btn" data-material="cashmere">
+                                    <span class="option-icon">✨</span>
+                                    <span class="option-name">カシミヤ</span>
+                                </button>
+                                <button class="option-btn" data-material="linen">
+                                    <span class="option-icon">🌿</span>
+                                    <span class="option-name">リネン</span>
+                                </button>
+                                <button class="option-btn" data-material="cotton">
+                                    <span class="option-icon">☁️</span>
+                                    <span class="option-name">コットン</span>
+                                </button>
+                                <button class="option-btn" data-material="silk-blend">
+                                    <span class="option-icon">🎀</span>
+                                    <span class="option-name">シルク混</span>
+                                </button>
+                                <button class="option-btn" data-material="mohair">
+                                    <span class="option-icon">💎</span>
+                                    <span class="option-name">モヘア</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 色 -->
+                        <div class="config-group">
+                            <label class="config-label">色</label>
+                            <div class="color-picker-area">
+                                <div class="color-swatches">
+                                    <button class="color-swatch selected" data-color="navy" style="background:#1a2744" title="ネイビー"></button>
+                                    <button class="color-swatch" data-color="charcoal" style="background:#36393d" title="チャコールグレー"></button>
+                                    <button class="color-swatch" data-color="black" style="background:#111111" title="ブラック"></button>
+                                    <button class="color-swatch" data-color="dark-navy" style="background:#0d1b2a" title="ダークネイビー"></button>
+                                    <button class="color-swatch" data-color="medium-gray" style="background:#6b7280" title="ミディアムグレー"></button>
+                                    <button class="color-swatch" data-color="light-gray" style="background:#9ca3af" title="ライトグレー"></button>
+                                    <button class="color-swatch" data-color="brown" style="background:#5c3a1e" title="ブラウン"></button>
+                                    <button class="color-swatch" data-color="dark-brown" style="background:#3b2414" title="ダークブラウン"></button>
+                                    <button class="color-swatch" data-color="tan" style="background:#a0855b" title="タン"></button>
+                                    <button class="color-swatch" data-color="burgundy" style="background:#6b1d2a" title="バーガンディ"></button>
+                                    <button class="color-swatch" data-color="dark-green" style="background:#1a3a2a" title="ダークグリーン"></button>
+                                    <button class="color-swatch" data-color="blue-gray" style="background:#4a6072" title="ブルーグレー"></button>
+                                </div>
+                                <div class="selected-color-name">ネイビー</div>
+                            </div>
+                        </div>
+
+                        <!-- 柄 -->
+                        <div class="config-group">
+                            <label class="config-label">柄</label>
+                            <div class="option-grid pattern-grid">
+                                <button class="option-btn selected" data-pattern="solid">
+                                    <span class="pattern-preview solid"></span>
+                                    <span class="option-name">無地</span>
+                                </button>
+                                <button class="option-btn" data-pattern="pinstripe">
+                                    <span class="pattern-preview pinstripe"></span>
+                                    <span class="option-name">ピンストライプ</span>
+                                </button>
+                                <button class="option-btn" data-pattern="chalk-stripe">
+                                    <span class="pattern-preview chalk-stripe"></span>
+                                    <span class="option-name">チョークストライプ</span>
+                                </button>
+                                <button class="option-btn" data-pattern="glen-check">
+                                    <span class="pattern-preview glen-check"></span>
+                                    <span class="option-name">グレンチェック</span>
+                                </button>
+                                <button class="option-btn" data-pattern="houndstooth">
+                                    <span class="pattern-preview houndstooth"></span>
+                                    <span class="option-name">千鳥格子</span>
+                                </button>
+                                <button class="option-btn" data-pattern="herringbone">
+                                    <span class="pattern-preview herringbone"></span>
+                                    <span class="option-name">ヘリンボーン</span>
+                                </button>
+                                <button class="option-btn" data-pattern="windowpane">
+                                    <span class="pattern-preview windowpane"></span>
+                                    <span class="option-name">ウィンドウペン</span>
+                                </button>
+                                <button class="option-btn" data-pattern="birds-eye">
+                                    <span class="pattern-preview birds-eye"></span>
+                                    <span class="option-name">バーズアイ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 生地写真アップロード -->
+                        <div class="config-group">
+                            <label class="config-label">生地写真をアップロード（任意）</label>
+                            <div class="upload-area" id="fabric-upload">
+                                <input type="file" id="fabric-file" accept="image/*" hidden>
+                                <div class="upload-placeholder">
+                                    <span class="upload-icon">📸</span>
+                                    <p>生地の写真をドラッグ＆ドロップ<br>またはクリックして選択</p>
+                                    <p class="upload-hint">※写真からAIが素材・色・柄を自動判別します</p>
+                                </div>
+                                <div class="upload-preview" style="display:none">
+                                    <img id="fabric-preview-img" alt="生地プレビュー">
+                                    <button class="upload-remove">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ステップ2: スーツ型 -->
+                    <div class="config-step" id="step-style">
+                        <div class="step-header">
+                            <span class="step-number">2</span>
+                            <h3>スーツの型を選択</h3>
+                        </div>
+
+                        <!-- ジャケットタイプ -->
+                        <div class="config-group">
+                            <label class="config-label">ジャケットタイプ</label>
+                            <div class="option-grid">
+                                <button class="option-btn selected" data-jacket="single-2">
+                                    <span class="option-icon">👔</span>
+                                    <span class="option-name">シングル2つボタン</span>
+                                </button>
+                                <button class="option-btn" data-jacket="single-3">
+                                    <span class="option-icon">👔</span>
+                                    <span class="option-name">シングル3つボタン</span>
+                                </button>
+                                <button class="option-btn" data-jacket="double-4">
+                                    <span class="option-icon">🎩</span>
+                                    <span class="option-name">ダブル4つボタン</span>
+                                </button>
+                                <button class="option-btn" data-jacket="double-6">
+                                    <span class="option-icon">🎩</span>
+                                    <span class="option-name">ダブル6つボタン</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ラペル -->
+                        <div class="config-group">
+                            <label class="config-label">ラペル（襟）</label>
+                            <div class="option-grid">
+                                <button class="option-btn selected" data-lapel="notch">
+                                    <span class="option-name">ノッチドラペル</span>
+                                    <span class="option-desc">定番</span>
+                                </button>
+                                <button class="option-btn" data-lapel="peak">
+                                    <span class="option-name">ピークドラペル</span>
+                                    <span class="option-desc">フォーマル</span>
+                                </button>
+                                <button class="option-btn" data-lapel="shawl">
+                                    <span class="option-name">ショールカラー</span>
+                                    <span class="option-desc">タキシード</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ベント -->
+                        <div class="config-group">
+                            <label class="config-label">ベント（背中の切れ込み）</label>
+                            <div class="option-grid">
+                                <button class="option-btn selected" data-vent="center">
+                                    <span class="option-name">センターベント</span>
+                                </button>
+                                <button class="option-btn" data-vent="side">
+                                    <span class="option-name">サイドベンツ</span>
+                                </button>
+                                <button class="option-btn" data-vent="none">
+                                    <span class="option-name">ノーベント</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- パンツ -->
+                        <div class="config-group">
+                            <label class="config-label">パンツ</label>
+                            <div class="option-grid">
+                                <button class="option-btn selected" data-pants="no-pleat">
+                                    <span class="option-name">ノープリーツ</span>
+                                </button>
+                                <button class="option-btn" data-pants="one-pleat">
+                                    <span class="option-name">ワンプリーツ</span>
+                                </button>
+                                <button class="option-btn" data-pants="two-pleat">
+                                    <span class="option-name">ツープリーツ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- フィット感 -->
+                        <div class="config-group">
+                            <label class="config-label">フィット感</label>
+                            <div class="option-grid">
+                                <button class="option-btn" data-fit="slim">
+                                    <span class="option-name">スリムフィット</span>
+                                </button>
+                                <button class="option-btn selected" data-fit="regular">
+                                    <span class="option-name">レギュラーフィット</span>
+                                </button>
+                                <button class="option-btn" data-fit="comfort">
+                                    <span class="option-name">コンフォートフィット</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ステップ3: シーン設定 -->
+                    <div class="config-step" id="step-scene">
+                        <div class="step-header">
+                            <span class="step-number">3</span>
+                            <h3>撮影シーンを選択</h3>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">シーン</label>
+                            <div class="option-grid scene-grid">
+                                <button class="option-btn selected" data-scene="studio">
+                                    <span class="option-icon">📷</span>
+                                    <span class="option-name">スタジオ撮影</span>
+                                </button>
+                                <button class="option-btn" data-scene="office">
+                                    <span class="option-icon">🏢</span>
+                                    <span class="option-name">オフィス</span>
+                                </button>
+                                <button class="option-btn" data-scene="street">
+                                    <span class="option-icon">🌆</span>
+                                    <span class="option-name">ストリート</span>
+                                </button>
+                                <button class="option-btn" data-scene="hotel">
+                                    <span class="option-icon">🏨</span>
+                                    <span class="option-name">ホテルラウンジ</span>
+                                </button>
+                                <button class="option-btn" data-scene="wedding">
+                                    <span class="option-icon">💍</span>
+                                    <span class="option-name">ウェディング</span>
+                                </button>
+                                <button class="option-btn" data-scene="outdoor">
+                                    <span class="option-icon">🌳</span>
+                                    <span class="option-name">アウトドア</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- モデルタイプ -->
+                        <div class="config-group">
+                            <label class="config-label">モデル</label>
+                            <div class="option-grid">
+                                <button class="option-btn selected" data-model="japanese-male-30s">
+                                    <span class="option-name">日本人男性 30代</span>
+                                </button>
+                                <button class="option-btn" data-model="japanese-male-40s">
+                                    <span class="option-name">日本人男性 40代</span>
+                                </button>
+                                <button class="option-btn" data-model="japanese-male-50s">
+                                    <span class="option-name">日本人男性 50代</span>
+                                </button>
+                                <button class="option-btn" data-model="western-male-30s">
+                                    <span class="option-name">外国人男性 30代</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 生成枚数 -->
+                        <div class="config-group">
+                            <label class="config-label">生成枚数</label>
+                            <div class="count-selector">
+                                <button class="count-btn" data-count="1">1枚</button>
+                                <button class="count-btn" data-count="2">2枚</button>
+                                <button class="count-btn active" data-count="4">4枚</button>
+                                <button class="count-btn" data-count="6">6枚</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 生成ボタン -->
+                    <button class="generate-btn" id="generate-btn">
+                        <span class="generate-btn-icon">✨</span>
+                        着画イメージを生成する
+                    </button>
+                </div>
+
+                <!-- 右パネル：プレビュー＆結果 -->
+                <div class="preview-panel">
+                    <!-- 選択サマリー -->
+                    <div class="selection-summary" id="selection-summary">
+                        <h3>選択中のカスタマイズ</h3>
+                        <div class="summary-items">
+                            <div class="summary-item">
+                                <span class="summary-label">素材</span>
+                                <span class="summary-value" id="summary-material">ウール</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">色</span>
+                                <span class="summary-value" id="summary-color">
+                                    <span class="summary-color-dot" style="background:#1a2744"></span>
+                                    ネイビー
+                                </span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">柄</span>
+                                <span class="summary-value" id="summary-pattern">無地</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">型</span>
+                                <span class="summary-value" id="summary-jacket">シングル2つボタン</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">ラペル</span>
+                                <span class="summary-value" id="summary-lapel">ノッチドラペル</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">フィット</span>
+                                <span class="summary-value" id="summary-fit">レギュラーフィット</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">シーン</span>
+                                <span class="summary-value" id="summary-scene">スタジオ撮影</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- プロンプトプレビュー -->
+                    <div class="prompt-preview" id="prompt-preview">
+                        <h3>生成プロンプト <button class="edit-prompt-btn" id="edit-prompt-btn">編集</button></h3>
+                        <div class="prompt-text" id="prompt-text" contenteditable="false"></div>
+                    </div>
+
+                    <!-- 生成結果 -->
+                    <div class="result-area" id="result-area">
+                        <div class="result-placeholder">
+                            <div class="placeholder-icon">🎨</div>
+                            <p>左のパネルでカスタマイズを選択し<br>「着画イメージを生成する」をクリックしてください</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ブランド設定セクション ===== -->
+        <section class="section brand-section" id="brand">
+            <div class="brand-layout">
+                <h2 class="panel-title">ブランドスタイル設定</h2>
+                <p class="brand-desc">一度設定すれば、全ての生成画像に自動反映されます</p>
+
+                <div class="brand-grid">
+                    <div class="brand-card">
+                        <h3>ブランド情報</h3>
+                        <div class="form-group">
+                            <label>ブランド名</label>
+                            <input type="text" id="brand-name" placeholder="例：TAKADA BESPOKE">
+                        </div>
+                        <div class="form-group">
+                            <label>ロゴ</label>
+                            <div class="upload-area small" id="logo-upload">
+                                <input type="file" id="logo-file" accept="image/*" hidden>
+                                <div class="upload-placeholder">
+                                    <span>ロゴをアップロード</span>
+                                </div>
+                                <div class="upload-preview" style="display:none">
+                                    <img id="logo-preview-img" alt="ロゴプレビュー">
+                                    <button class="upload-remove">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>ブランドカラー</label>
+                            <div class="brand-color-row">
+                                <input type="color" id="brand-color-primary" value="#1a2744">
+                                <span>プライマリー</span>
+                                <input type="color" id="brand-color-secondary" value="#c4a265">
+                                <span>セカンダリー</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-card">
+                        <h3>撮影スタイル</h3>
+                        <div class="form-group">
+                            <label>写真のトーン</label>
+                            <select id="brand-tone">
+                                <option value="luxury">ラグジュアリー（高級感）</option>
+                                <option value="modern">モダン（現代的）</option>
+                                <option value="classic">クラシック（伝統的）</option>
+                                <option value="casual">カジュアル（親しみやすい）</option>
+                                <option value="editorial">エディトリアル（雑誌風）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ライティング</label>
+                            <select id="brand-lighting">
+                                <option value="studio-soft">スタジオ（ソフト）</option>
+                                <option value="studio-dramatic">スタジオ（ドラマチック）</option>
+                                <option value="natural">自然光</option>
+                                <option value="golden-hour">ゴールデンアワー</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>背景スタイル</label>
+                            <select id="brand-background">
+                                <option value="seamless-white">シームレス白背景</option>
+                                <option value="seamless-gray">シームレスグレー背景</option>
+                                <option value="gradient">グラデーション</option>
+                                <option value="contextual">シーンに合わせた背景</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="brand-card">
+                        <h3>ウォーターマーク</h3>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="watermark-enabled"> ウォーターマークを表示
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>位置</label>
+                            <select id="watermark-position">
+                                <option value="bottom-right">右下</option>
+                                <option value="bottom-left">左下</option>
+                                <option value="bottom-center">下中央</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="brand-card">
+                        <h3>デフォルト設定</h3>
+                        <div class="form-group">
+                            <label>デフォルトモデル</label>
+                            <select id="default-model">
+                                <option value="japanese-male-30s">日本人男性 30代</option>
+                                <option value="japanese-male-40s">日本人男性 40代</option>
+                                <option value="japanese-male-50s">日本人男性 50代</option>
+                                <option value="western-male-30s">外国人男性 30代</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>デフォルト生成枚数</label>
+                            <select id="default-count">
+                                <option value="2">2枚</option>
+                                <option value="4" selected>4枚</option>
+                                <option value="6">6枚</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>画像サイズ</label>
+                            <select id="image-size">
+                                <option value="1024x1024">1024 × 1024</option>
+                                <option value="1024x1536" selected>1024 × 1536（縦長）</option>
+                                <option value="1536x1024">1536 × 1024（横長）</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-actions">
+                    <button class="save-brand-btn" id="save-brand">設定を保存</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 生成履歴セクション ===== -->
+        <section class="section history-section" id="history">
+            <div class="history-layout">
+                <h2 class="panel-title">生成履歴</h2>
+                <div class="history-grid" id="history-grid">
+                    <div class="history-empty">
+                        <p>まだ生成履歴はありません</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- API設定モーダル -->
+    <div class="modal-overlay" id="api-modal" style="display:none">
+        <div class="modal">
+            <h3>API設定</h3>
+            <p>画像生成にはOpenAI APIキーが必要です。</p>
+            <div class="form-group">
+                <label>OpenAI API Key</label>
+                <input type="password" id="api-key-input" placeholder="sk-...">
+            </div>
+            <div class="form-group">
+                <label>使用モデル</label>
+                <select id="api-model-select">
+                    <option value="dall-e-3">DALL-E 3</option>
+                    <option value="gpt-image-1">GPT Image 1</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-cancel" id="api-modal-cancel">キャンセル</button>
+                <button class="modal-save" id="api-modal-save">保存して生成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ローディングオーバーレイ -->
+    <div class="loading-overlay" id="loading" style="display:none">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">着画イメージを生成中...</p>
+            <p class="loading-subtext">AIがスーツの着用イメージを作成しています</p>
+            <div class="loading-progress">
+                <div class="loading-progress-bar" id="loading-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
+</body>
+</html>
